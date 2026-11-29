@@ -46,3 +46,13 @@ senão quem já instalou continua vendo a versão antiga.
 
 Parte do projeto industrial, junto de [IndústriaEDU](https://projetoindustrial.github.io/industriaedu/)
 e [Manutenção](https://projetoindustrial.github.io/manutencao/).
+
+<!-- relacionados:inicio -->
+## Relacionados
+
+- [Planta Virtual](https://projetoindustrial.github.io/planta-virtual-site/): apresentação da simulação de plantas como grafo de equipamentos
+- [Editor de Fluxograma](https://projetoindustrial.github.io/editor-fluxograma/): monte e exporte fluxogramas de processo
+- [Manutenção preditiva](https://projetoindustrial.github.io/manutencao/): fontes de dados de manutenção e confiabilidade
+
+Índice geral: [Projeto Industrial](https://projetoindustrial.github.io/)
+<!-- relacionados:fim -->
