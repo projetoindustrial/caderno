@@ -1,4 +1,4 @@
-const CACHE_NAME = "caderno-v12";
+const CACHE_NAME = "caderno-v13";
 const ASSETS = [
   "./",
   "./index.html",
