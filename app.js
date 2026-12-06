@@ -5295,6 +5295,9 @@ function updateColunaRecheio() {
 // internas do PR-EOS. Motor Python isolado (co2_peng_robinson.py) com 6/6 testes.
 const TC_CO2 = 304.13, PC_CO2 = 7377300.0, OMEGA_CO2 = 0.22394, MW_CO2 = 44.01, R_CO2 = 8.314;
 function pengRobinsonZ(T, P) {
+  // Resolve a cúbica do PR-EOS inteira (Cardano/trigonométrica) e escolhe a raiz de menor
+  // energia de Gibbs (menor ln φ). O Newton partindo de Z=1 só achava a raiz de vapor e
+  // dava densidade de gás em condição de líquido (ex.: 246 K e 16 bar).
   const kappa = 0.37464 + 1.54226 * OMEGA_CO2 - 0.26992 * OMEGA_CO2 ** 2;
   const Tr = T / TC_CO2;
   const alpha = Math.pow(1 + kappa * (1 - Math.sqrt(Tr)), 2);
@@ -5303,17 +5306,26 @@ function pengRobinsonZ(T, P) {
   const A = (a * alpha * P) / (R_CO2 ** 2 * T ** 2);
   const B = (b * P) / (R_CO2 * T);
   const c2 = -(1 - B), c1 = A - 3 * B ** 2 - 2 * B, c0 = -(A * B - B ** 2 - B ** 3);
-  const f = (Z) => Z ** 3 + c2 * Z ** 2 + c1 * Z + c0;
-  const fp = (Z) => 3 * Z ** 2 + 2 * c2 * Z + c1;
-  let Z = 1.0;
-  for (let i = 0; i < 100; i++) {
-    const fZ = f(Z);
-    if (Math.abs(fZ) < 1e-12) break;
-    const dZ = fZ / fp(Z);
-    Z -= dZ;
-    if (Math.abs(dZ) < 1e-12) break;
+  // Z^3 + c2 Z^2 + c1 Z + c0 = 0  ->  t^3 + p t + q = 0  com Z = t - c2/3
+  const p = c1 - (c2 * c2) / 3;
+  const q = (2 * c2 ** 3) / 27 - (c2 * c1) / 3 + c0;
+  const disc = (q * q) / 4 + (p ** 3) / 27;
+  const sh = -c2 / 3;
+  let raizes;
+  if (disc > 0) {
+    const sq = Math.sqrt(disc);
+    raizes = [Math.cbrt(-q / 2 + sq) + Math.cbrt(-q / 2 - sq) + sh];
+  } else {
+    const r = Math.sqrt(-(p ** 3) / 27);
+    const phi = Math.acos(Math.max(-1, Math.min(1, -q / (2 * r))));
+    const m = 2 * Math.cbrt(r);
+    raizes = [0, 1, 2].map((k) => m * Math.cos((phi + 2 * Math.PI * k) / 3) + sh);
   }
-  return Z;
+  raizes = raizes.filter((z) => z > B && Number.isFinite(z));
+  if (!raizes.length) return NaN;
+  const s2 = Math.SQRT2;
+  const lnPhi = (z) => z - 1 - Math.log(z - B) - (A / (2 * s2 * B)) * Math.log((z + (1 + s2) * B) / (z + (1 - s2) * B));
+  return raizes.reduce((best, z) => (lnPhi(z) < lnPhi(best) ? z : best));
 }
 function updateCO2CCS() {
   const T = parseFloat(document.getElementById("co2-t").value) || 1;
@@ -5321,7 +5333,7 @@ function updateCO2CCS() {
 
   const alertEl = document.getElementById("co2-alert");
   const Z = pengRobinsonZ(T, P);
-  if (Z <= 0) {
+  if (!(Z > 0)) {
     alertEl.hidden = false;
     alertEl.textContent = "Raiz de Z não-física (<=0) — fora da faixa de aplicabilidade deste módulo reduzido.";
     ["co2-z", "co2-dens", "co2-desvio"].forEach((id) => (document.getElementById(id).textContent = "—"));
