@@ -1,0 +1,26 @@
+name: Testes de regressão
+
+# Roda o teste de regressão do PR-EOS (CO2) em cada PR, em push na main e uma vez por semana.
+# Backlog #324.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 10 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Peng-Robinson (CO2)
+        run: node tests/pengrobinson.test.js
