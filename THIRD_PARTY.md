@@ -8,6 +8,7 @@ Gerado em 18/12/2026 a partir do conteúdo do repositório (varredura automátic
 
 | Fonte | Licença | Titular | Arquivos | Texto da licença |
 |---|---|---|---|---|
-| IBM Plex Mono, IBM Plex Sans, space-grotesk | SIL Open Font License 1.1 | IBM Corp. | `fonts/*.woff2` | `fonts/LICENSE-IBM-Plex-OFL.txt` (incluído por este PR) |
+| IBM Plex Mono, IBM Plex Sans | SIL Open Font License 1.1 | IBM Corp. | `fonts/ibm-plex-*.woff2` | `fonts/LICENSE-IBM-Plex-OFL.txt` (incluído por este PR) |
+| Space Grotesk | SIL Open Font License 1.1 | The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk) | `fonts/space-grotesk-*.woff2` | `fonts/LICENSE-Space-Grotesk-OFL.txt` (incluído por este PR) |
 
 A OFL permite uso, redistribuição e modificação, inclusive comercial, desde que o aviso de copyright e o texto da licença acompanhem as fontes.
