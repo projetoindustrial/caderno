@@ -37,3 +37,8 @@ jobs:
           node testes/teste_caderno_hub.js 2>/dev/null | tee saida_hub.txt
           grep -q "hub: true" saida_hub.txt
           grep -q "erros JS: \[\]" saida_hub.txt
+      - name: Resultados padrão dos módulos (navegador)
+        run: |
+          pip install playwright==1.63.0
+          python3 -m playwright install --with-deps chromium
+          python3 tests/modulos_padrao.py
