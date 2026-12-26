@@ -2,7 +2,7 @@
 
 Darcy-Weisbach: óleo (nu=1e-5 m²/s), 0,2 m³/s, 500 m, D=200 mm, eps=0,26 mm; publicado hf = 117 m (exemplo atribuído a White).
   https://www.slideshare.net/slideshow/hydraulic-losses-in-pipe/61282066
-  O módulo usa a viscosidade da água; aqui são testadas as funções de cálculo, não a tela.
+  Testado pela tela, com ferro fundido e viscosidade de 10 mm²/s.
 NPSH disponível: água a 80 °C, sucção 2 m abaixo da bomba; publicado 3,324 m (K. Dusling).
   https://kdusling.github.io/teaching/Applied-Fluids/examples/13_55.html
 Trocador: Incropera, exemplo 11.1; publicado DTML 43,2 K e área 5,178 m² com U = 38,1.
@@ -48,9 +48,8 @@ with sync_playwright() as p:
     g.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.abort())
     g.goto("http://127.0.0.1:%d/" % srv.server_port)
     g.wait_for_timeout(1500)
-    hf = g.evaluate("""() => { const v = velocidade(0.2, 0.2), re = v * 0.2 / 1e-5;
-        return perdaDarcy(fatorAtritoColebrook(re, 0.26 / 200), 500, 0.2, v); }""")
-    conferir("Darcy-Weisbach hf (m)", hf, 117, 1)
+    campos(g, "dw", {"dw-q": "12000", "dw-d": "200", "dw-l": "500", "dw-mat": "Ferro fundido (novo)", "dw-nu": "10"})
+    conferir("Darcy-Weisbach hf (m)", numero(g, "dw-hf"), 117, 1)
     campos(g, "npsh", {"npsh-patm": "101.8", "npsh-pv": "48.04", "npsh-rho": "971.46", "npsh-hz": "-2", "npsh-hf": "0.317"})
     conferir("NPSHd (m)", numero(g, "npsh-d"), 3.324, 0.01)
     campos(g, "troca", {"troca-th1": "100", "troca-th2": "60", "troca-tc1": "30", "troca-tc2": "40.2",
