@@ -42,3 +42,4 @@ jobs:
           pip install playwright==1.63.0
           python3 -m playwright install --with-deps chromium
           python3 tests/modulos_padrao.py
+          python3 tests/exemplos_publicados.py
