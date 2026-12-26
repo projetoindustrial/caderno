@@ -485,13 +485,15 @@ function updateDW() {
   const dMm = parseFloat(document.getElementById("dw-d").value) || 1;
   const lM = parseFloat(document.getElementById("dw-l").value) || 0;
   const mat = dwMat.value;
+  const nuLida = parseFloat(document.getElementById("dw-nu").value);
+  const nu = (nuLida > 0 ? nuLida : 1.0) * 1e-6;
 
   const qM3s = qLmin / 60000;
   const dM = dMm / 1000;
   const rug = RUGOSIDADE[mat];
 
   const v = velocidade(qM3s, dM);
-  const re = reynolds(v, dM);
+  const re = reynolds(v, dM, nu);
   const rugRel = rug / dM;
   const f = fatorAtritoColebrook(re, rugRel);
   const hf = perdaDarcy(f, lM, dM, v);
@@ -510,11 +512,14 @@ function updateDW() {
   if (v > 3.0) {
     alertEl.hidden = false;
     alertEl.textContent = "Velocidade acima de 3 m/s — verificar limite normativo (NBR 5626).";
+  } else if (!(nuLida > 0)) {
+    alertEl.hidden = false;
+    alertEl.textContent = "Viscosidade inválida: usando a da água (1,0 mm²/s).";
   } else {
     alertEl.hidden = true;
   }
 }
-["dw-q", "dw-d", "dw-l"].forEach((id) => document.getElementById(id).addEventListener("input", updateDW));
+["dw-q", "dw-d", "dw-l", "dw-nu"].forEach((id) => document.getElementById(id).addEventListener("input", updateDW));
 dwMat.addEventListener("change", updateDW);
 
 // ---------------- Hazen-Williams ----------------

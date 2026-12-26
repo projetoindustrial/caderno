@@ -70,7 +70,7 @@
   <!-- ============ DARCY-WEISBACH ============ -->
   <section class="module" data-module="dw" aria-labelledby="dw-title">
     <h2 id="dw-title" class="module-title">Darcy‑Weisbach</h2>
-    <p class="module-desc">Perda de carga distribuída via fator de atrito (Colebrook‑White). Válido para água a cerca de 20 °C (ν = 1,0×10⁻⁶ m²/s).</p>
+    <p class="module-desc">Perda de carga distribuída via fator de atrito (Colebrook‑White). A viscosidade vem preenchida com a da água a cerca de 20 °C (1,0 mm²/s); troque para outros fluidos.</p>
 
     <div class="panel gauge-panel">
       <svg viewBox="0 0 200 120" class="gauge" id="dw-gauge">
@@ -102,6 +102,10 @@
       <label class="field">
         <span>Material</span>
         <select id="dw-mat"></select>
+      </label>
+      <label class="field">
+        <span>Viscosidade cinemática (mm²/s = cSt)</span>
+        <input type="number" id="dw-nu" value="1.0" min="0.01" step="0.1" inputmode="decimal">
       </label>
     </div>
 
