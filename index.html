@@ -2670,7 +2670,7 @@
       <div class="readout readout-hero"><span class="readout-label">Vazão</span><span class="readout-value mono" id="orificio-vazao">—</span></div>
     </div>
     <p class="alert" id="orificio-alert" hidden></p>
-    <p class="empty-note">MÉTODO: Reader-Harris/Gallagher (ISO 5167-2 eq. 4), iteração de ponto fixo Cd↔Re_D (converge em poucas iterações — implementado com 15 iterações no JS, mesma fórmula do motor de referência). Fontes: ISO 5167-2:2003; AGA-3/API MPMS Cap. 14.3. ESCOPO: fluido líquido (ε=1); gás precisaria de expansibilidade (implementada no motor Python, não portada ao PWA nesta sessão). Faixa de validade: β 0,10-0,75. VALIDAÇÃO: sem caso publicado ponta a ponta — motor Python isolado (<code>placa_orificio_iso5167.py</code>) com 7/7 testes de consistência interna, Cd validado batendo exato contra a planilha. Ver nota completa na aba correspondente.</p>
+    <p class="empty-note">MÉTODO: Reader-Harris/Gallagher (ISO 5167-2 eq. 4), iteração de ponto fixo Cd↔Re_D (converge em poucas iterações — implementado com 15 iterações no JS, mesma fórmula do motor de referência). Fontes: ISO 5167-2:2003; AGA-3/API MPMS Cap. 14.3. ESCOPO: fluido líquido (ε=1); gás precisaria de expansibilidade (implementada no motor Python, não disponível neste app). Faixa de validade: β 0,10-0,75. VALIDAÇÃO: sem caso publicado ponta a ponta — motor Python isolado (<code>placa_orificio_iso5167.py</code>) com 7/7 testes de consistência interna, Cd validado batendo exato contra a planilha. Ver nota completa na aba correspondente.</p>
   </section>
 
   <!-- ============ PURGADORES — CAPACIDADE REQUERIDA — Sprint H19 / item #17 fila expansão ============ -->
@@ -3003,7 +3003,7 @@
   <!-- ============ CO2 CCS — PENG-ROBINSON — Sprint H29 / item #27 fila (ÚLTIMO ITEM) ============ -->
   <section class="module" data-module="co2_ccs" aria-labelledby="co2-title" hidden>
     <h2 id="co2-title" class="module-title">CO2 CCS — Peng-Robinson</h2>
-    <p class="module-desc">⚠ ESCOPO REDUZIDO: mesma decisão do Motor-25 (REATORES) — Peng-Robinson em vez de Span-Wagner/GERG-2008. Menos precisa perto do ponto crítico do CO2, justamente onde CCS opera. Sem verificação contra dado experimental nesta sessão.</p>
+    <p class="module-desc">⚠ ESCOPO REDUZIDO: usa Peng-Robinson em vez de Span-Wagner/GERG-2008. Menos precisa perto do ponto crítico do CO2, justamente onde CCS opera. Sem verificação contra dado experimental.</p>
 
     <div class="panel form-panel">
       <div class="form-grid-2">
@@ -3018,7 +3018,7 @@
       <div class="readout"><span class="readout-label">Desvio do gás ideal</span><span class="readout-value mono" id="co2-desvio">—</span></div>
     </div>
     <p class="alert" id="co2-alert" hidden></p>
-    <p class="empty-note">MÉTODO: PR-EOS (Peng &amp; Robinson, 1976), Newton-Raphson a partir de Z=1 (30 iterações no JS). Tc/Pc/ω do CO2 são dado de componente puro publicado (NIST WebBook; Reid/Prausnitz/Poling) — diferente dos parâmetros de interação binária evitados nos itens #6/#12/#13/#26. VALIDAÇÃO: mesma limitação do Motor-25 — sem dado experimental nesta sessão, só propriedades matemáticas internas (limite de gás ideal). Motor Python isolado (<code>co2_peng_robinson.py</code>) com 6/6 testes, batendo exato contra a planilha. ÚLTIMO ITEM da fila de 27 (compartilhado com REATORES) — fecha o subconjunto HydroCalc.</p>
+    <p class="empty-note">MÉTODO: PR-EOS (Peng &amp; Robinson, 1976), Newton-Raphson a partir de Z=1 (30 iterações no JS). Tc/Pc/ω do CO2 são dado de componente puro publicado (NIST WebBook; Reid/Prausnitz/Poling) — diferente dos parâmetros de interação binária evitados nos itens #6/#12/#13/#26. VALIDAÇÃO: sem comparação com dado experimental, só propriedades matemáticas internas (limite de gás ideal). Motor Python isolado (<code>co2_peng_robinson.py</code>) com 6/6 testes, batendo exato contra a planilha. ÚLTIMO ITEM da fila de 27 (compartilhado com REATORES) — fecha o subconjunto HydroCalc.</p>
   </section>
 
 </main>
