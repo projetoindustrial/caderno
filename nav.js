@@ -25,7 +25,7 @@
 
   var hub = document.createElement("section");
   hub.id = "hub"; hub.setAttribute("aria-label", "Catálogo de módulos");
-  hub.innerHTML = '<div class="hero"><div class="big" aria-hidden="true">' + M.length + '</div><h1>Encontre o cálculo que você precisa</h1><p>' + M.length + ' módulos de processo e hidráulica para estudo, direto no celular e offline.</p></div><div class="sbox">' + search + '</div><div class="wrap"><div class="nchips" id="nchips" role="group" aria-label="Filtrar por categoria"></div><p class="ncount" id="ncount" aria-live="polite"></p><div class="ngrid" id="ngrid"></div></div>';
+  hub.innerHTML = '<div class="hero"><div class="big" aria-hidden="true">' + M.length + '</div><nav class="trilha" aria-label="Trilha de navegação" style="font-size:.78rem;margin:0 0 8px;opacity:.9"><a href="/" style="color:inherit">Projeto Industrial</a> / Simulação e cálculo / <span aria-current="page">Caderno</span></nav><h1>Encontre o cálculo que você precisa</h1><p>' + M.length + ' módulos de processo e hidráulica para estudo, direto no celular e offline.</p></div><div class="sbox">' + search + '</div><div class="wrap"><div class="nchips" id="nchips" role="group" aria-label="Filtrar por categoria"></div><p class="ncount" id="ncount" aria-live="polite"></p><div class="ngrid" id="ngrid"></div></div>';
   var nav = document.createElement("aside");
   nav.id = "nav"; nav.setAttribute("aria-label", "Módulos");
   nav.innerHTML = '<div class="nb">' + logo + 'Caderno</div><div><a data-hub href="#">← Todos os módulos</a> · <a href="https://projetoindustrial.github.io/">Projeto Industrial</a></div>' + search + '<h2>Categorias</h2><div id="ncn"></div><h2 id="ncs" aria-live="polite"></h2><div id="nlist"></div>';
