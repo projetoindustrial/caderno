@@ -1,4 +1,4 @@
-const CACHE_NAME = "caderno-v16-p2-salto-textos";
+const CACHE_NAME = "caderno-v16-p2-salto-trilha";
 const ASSETS = [
   "./",
   "./index.html",
